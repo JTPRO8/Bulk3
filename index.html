@@ -47,6 +47,10 @@ textarea.f{min-height:150px;font:13px ui-monospace,monospace;white-space:pre}
 .xt .rd{color:#d92d20;font-weight:800;font-size:20px}.xt .bl{color:var(--pri)}.xt .yl2,.yl2{background:#fff3a0;color:#1d2330}
 .xt .tot{background:rgba(37,99,235,.18);font-size:24px;font-weight:800;border:3px solid var(--pri);color:var(--tx)}.xt .tot small{font-size:13px;font-weight:700}
 .em{border:3px solid var(--pri)!important;font-size:18px!important;font-weight:800}
+.xt td.cu{font-size:28px;font-weight:800;color:var(--pri);background:rgba(37,99,235,.12)}.xt td.am2{font-size:19px;font-weight:700}
+.xt input.bigin{font-size:24px;width:140px;color:#d92d20}
+.xt td.bd2{font-size:24px;font-weight:700;color:var(--pri)}.xt td.bt2{font-size:30px;font-weight:800;background:rgba(37,99,235,.18);color:var(--tx);border:2px solid var(--pri)}
+#btt{font-size:18px}#btt b{font-size:1.6em;color:var(--pri)}
 .hint{font-size:12px;color:var(--mut);text-align:center;margin-top:4px}
 </style></head><body><div id="app"></div>
 <script>
@@ -348,20 +352,21 @@ DS.forEach(s=>{if(!DB.p.some(x=>x.id==s[0])&&!(DB.hid||[]).includes(s[0]))DB.p.p
 function dk(p){R=null;document.onkeydown=null;const id=p.id,I=(l,k,c)=>`<div class="pr" style="justify-content:space-between;gap:6px;flex-wrap:nowrap"><span class="${c?"":"sub"}" style="${c?"font-size:17px;font-weight:800":""}">${l} :</span><input class="f ${c||""}" style="width:150px;margin:2px 0" value="${esc(p[k]||"")}" oninput="pk('${id}','${k}',this.value)"></div>`;
  $("#app").innerHTML=`<div class="pg" style="max-width:1100px"><div class="pr"><button class="btn g" onclick="hm()">← 제품 목록</button></div><div class="xl"><div class="pr"><h1 id="skt" style="margin:0">${esc(p.name)}</h1><span class="sub">차수</span><input class="f" style="width:80px;margin:0" value="${esc(sn(p))}" onchange="pc('${id}',this.value)"><span class="sub">저장된 차수</span>${hc(p)}</div><div class="xh"><div style="min-width:280px">${I("요청일자","rq")}${I("입고예정일","ip")}</div><div style="min-width:300px">${I("원액제조일","wd","em")}${I("ERP제조일","ed")}${I("실제제조일","ad")}</div></div><div style="overflow-x:auto" id="dkb"></div><div id="dgw" class="bad" style="margin-top:6px"></div></div><div id="dkc"></div></div>`;dw(id)}
 function pT(id,v){DB.p.find(x=>x.id==id).T=parseFloat(v)||0;save();du(id)}
+function pE(id,v){const p=DB.p.find(x=>x.id==id),x=parseFloat(v),tp=p.dl?10:p.sp;if(!(x>0))return;p.T=Math.round(x*100/tp*1e6)/1e6;save();du(id)}
 function pS(id,v){DB.p.find(x=>x.id==id).s=v;save();du(id)}
 function pB(id,k,f,v){DB.p.find(x=>x.id==id).bt[k][f]=v;save();du(id)}
 function dw(id){const p=DB.p.find(x=>x.id==id),g='<td class="gp"></td>',F=p.dl?r3:r2;
  $("#dkb").innerHTML=`<table class="xt"><tr class="pc"><td>100.00%</td><td>${F(p.dl?10:p.sp)}%</td>${g}<td id="e0p"></td>${p.it.map(x=>`<td>${F(x[1])}%</td>`).join("")}<td id="ewp"></td>${p.dl?'<td id="ehp"></td>':""}</tr>
  <tr class="hd"><td>총제조량</td><td style="color:#d92d20">${esc(pn(p.name))} 원액</td>${g}<td class="bl">${p.l0}</td>${p.it.map(x=>`<td class="bl">${esc(x[0])}</td>`).join("")}<td class="bl">멸균정제수</td>${p.dl?'<td class="bl">멸균정제수<br>(희석액)</td>':""}</tr>
- <tr><td><input class="f yl2" type="number" step="any" inputmode="decimal" value="${p.T}" oninput="pT('${id}',this.value)"> kg</td><td class="rd" id="etg"></td>${g}<td><input class="f yl2" type="number" step="any" inputmode="decimal" value="${p.s}" oninput="pS('${id}',this.value)"> kg</td>${p.it.map((x,k)=>`<td id="d${k+1}a"></td>`).join("")}<td id="dwa"></td>${p.dl?'<td id="dha"></td>':""}</tr>
- <tr><td style="border:0"></td><td style="border:0"></td>${g}<td class="yl2" style="font-size:13px">*직접입력할 것</td>${p.it.map((x,k)=>`<td id="d${k+1}c"></td>`).join("")}<td class="tot" id="dwc"></td>${p.dl?'<td style="border:0"></td>':""}</tr></table>`;
+ <tr><td><input class="f yl2" id="ti" type="number" step="any" inputmode="decimal" value="${p.T}" oninput="pT('${id}',this.value)"> kg</td><td class="rd"><input class="f yl2 bigin" id="eti" type="number" step="any" inputmode="decimal" oninput="pE('${id}',this.value)"> kg</td>${g}<td><input class="f yl2" type="number" step="any" inputmode="decimal" value="${p.s}" oninput="pS('${id}',this.value)"> kg</td>${p.it.map((x,k)=>`<td id="d${k+1}a" class="am2"></td>`).join("")}<td id="dwa"></td>${p.dl?'<td id="dha"></td>':""}</tr>
+ <tr><td style="border:0"></td><td style="border:0"></td>${g}<td class="yl2" style="font-size:13px">*직접입력할 것</td>${p.it.map((x,k)=>`<td id="d${k+1}c" class="cu"></td>`).join("")}<td class="tot" id="dwc"></td>${p.dl?'<td style="border:0"></td>':""}</tr></table>`;
  if(p.dl){let b=`<div class="xl"><div class="sub">분할 희석 — 원액 ${p.sp}% : 멸균정제수(희석액) ${100-p.sp}%</div><div style="overflow-x:auto"><table class="xt"><tr class="hd"><td>No.</td><td class="bl">멸균정제수<br>(희석액)</td><td style="color:#d92d20">원액</td><td>합계</td><td>메모</td></tr>`;
-  p.bt.forEach((q,k)=>{b+=`<tr><td>${k+1}차 <span class="sub">${p.sp}%</span></td><td id="b${k}d"></td><td><input class="f yl2" type="number" step="any" inputmode="decimal" value="${q.x}" oninput="pB('${id}',${k},'x',this.value)"></td><td id="b${k}t"></td><td><input class="f" style="width:110px" value="${esc(q.m)}" oninput="pB('${id}',${k},'m',this.value)"></td></tr>`});
+  p.bt.forEach((q,k)=>{b+=`<tr><td>${k+1}차 <span class="sub">${p.sp}%</span></td><td id="b${k}d" class="bd2"></td><td><input class="f yl2" type="number" step="any" inputmode="decimal" value="${q.x}" oninput="pB('${id}',${k},'x',this.value)"></td><td id="b${k}t" class="bt2"></td><td><input class="f" style="width:110px" value="${esc(q.m)}" oninput="pB('${id}',${k},'m',this.value)"></td></tr>`});
   $("#dkc").innerHTML=b+'</table></div><div id="btt" style="margin-top:10px"></div></div>'}
  du(id)}
 function du(id){const p=DB.p.find(x=>x.id==id),T=parseFloat(p.T)||0,S=parseFloat(p.s),has=!isNaN(S),base=p.dl?T*p.sp/100:T,tp=p.dl?10:p.sp,F=p.dl?r3:r2;
  const set=(s,v)=>{const e=$("#"+s);if(e)e.innerHTML=v},pc2=v=>T?F(v/T*100)+"%":"-",am=v=>(v>=10?r2(v):fx(v))+" kg";
- set("etg",r2(T*tp/100)+" kg");set("ehp",p.dl?pc2(T-base):"");set("dha",p.dl?am(T-base):"");
+ {const ei=$("#eti"),ti=$("#ti");if(ei&&document.activeElement!==ei)ei.value=r2(T*tp/100);if(ti&&document.activeElement!==ti)ti.value=p.T}set("ehp",p.dl?pc2(T-base):"");set("dha",p.dl?am(T-base):"");
  let cum=has?S:0,sum=0;set("e0p",has?pc2(S):"-");
  p.it.forEach((x,k)=>{const a=T*x[1]/100;sum+=a;cum+=a;set("d"+(k+1)+"a",am(a));set("d"+(k+1)+"c",has?r2(cum)+" kg":"-")});
  if(has){const w=base-S-sum;set("ewp",pc2(w));set("dwa",am(w));set("dwc","<small>"+(p.dl?"원액 :":"합계")+"</small><br>"+r2(base)+" kg");set("dgw",w<0?"⚠ 멸균정제수가 음수입니다. 입고원액을 확인하세요":"")}else{["ewp","dwa"].forEach(s=>set(s,"-"));set("dwc","<small>"+(p.dl?"원액 :":"합계")+"</small><br>-");set("dgw","")}
