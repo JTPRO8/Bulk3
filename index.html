@@ -48,7 +48,17 @@ textarea.f{min-height:150px;font:13px ui-monospace,monospace;white-space:pre}
 .xt .tot{background:rgba(37,99,235,.18);font-size:24px;font-weight:800;border:3px solid var(--pri);color:var(--tx)}.xt .tot small{font-size:13px;font-weight:700}
 .em{border:3px solid var(--pri)!important;font-size:18px!important;font-weight:800}
 .hint{font-size:12px;color:var(--mut);text-align:center;margin-top:4px}
-</style></head><body><div id="app"></div>
+.ck{width:22px;height:22px;vertical-align:middle;margin:0 6px 0 0}
+#lp{position:absolute;left:-10000px;top:0;width:82mm;color:#000;background:#fff}
+.lb{width:82mm;height:87mm;padding:2.5mm;display:flex;flex-direction:column;text-align:center;overflow:hidden;break-after:page;word-break:keep-all;line-height:1.15;font-weight:800}
+.lb:last-child{break-after:auto}
+.lb .a{font-size:7mm}.lb .h{font-size:9mm;border-bottom:.7mm solid #000}
+.lb .bd{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.lb .rw{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;border-bottom:.3mm solid #000}.lb .rw:last-child{border:0}
+.lb .rw i{font-style:normal;font-size:.72em;font-weight:700}.lb .rw b{font-size:1.5em;white-space:nowrap;line-height:1.05}
+@page{size:82mm 88mm;margin:0}
+@media print{html,body{height:auto;margin:0;padding:0;background:#fff}:root{padding:0}#app{display:none}#lp{position:static}}
+</style></head><body><div id="app"></div><div id="lp"></div>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -273,7 +283,7 @@ function pvw(){const a=parse(E.text),s=a.reduce((x,y)=>x+y.pct,0),ok=Math.abs(s-
 function sd(){const a=parse(E.text);if(!E.name.trim()||!a.length){alert("제품명과 배합표를 확인하세요");return}const d=new Date().toISOString().slice(0,10);
  if(E.id){const p=DB.p.find(x=>x.id==E.id);p.name=E.name.trim();p.text=E.text;p.sh=E.sh.trim();p.d=d}else DB.p.push({id:""+Date.now(),name:E.name.trim(),text:E.text,sh:E.sh.trim(),sz:0,d});save();hm()}
 function op(id,i,p0){const p=p0||DB.p.find(x=>x.id==id);if(p.kind=="stock")return sk(p);if(p.kind=="dil")return dk(p);const r0=(i&&DB.run&&DB.run.pid==id)?DB.run:{};if(!p.syn){p.sdt=p.sdt||r0.d||today();p.b=r0.b||p.b||""}R={p,a:p.a||cl(p),i:i||0,go:false,b:p.b||""};DB.run=null;
- $("#app").innerHTML=`<div id="w"><div id="L"></div><div id="R"><div class="top"><button onclick="hm()">← 제품 목록</button><b id="ttl"></b>차수 <input id="bn" placeholder="차수" onchange="bc(this.value)"> 시작일 <input id="sdt" type="date" onchange="dc('sdt',this.value)"> 종료일 <input id="edt" type="date" onchange="dc('edt',this.value)"> 총 생산량 <input id="tq" type="number" inputmode="decimal" onchange="tqc(this.value)">kg 일 생산량 <input id="sz" type="number" inputmode="decimal" onchange="szc(this.value)">kg<button onclick="rst()">처음부터</button><button onclick="fs()">⛶ 전체화면</button></div>
+ $("#app").innerHTML=`<div id="w"><div id="L"></div><div id="R"><div class="top"><button onclick="hm()">← 제품 목록</button><b id="ttl"></b>차수 <input id="bn" placeholder="차수" onchange="bc(this.value)"> 시작일 <input id="sdt" type="date" onchange="dc('sdt',this.value)"> 종료일 <input id="edt" type="date" onchange="dc('edt',this.value)"> 총 생산량 <input id="tq" type="number" inputmode="decimal" onchange="tqc(this.value)">kg 일 생산량 <input id="sz" type="number" inputmode="decimal" onchange="szc(this.value)">kg<button onclick="rst()">처음부터</button><button onclick="pr(0)">🏷 이 원료 라벨</button><button id="ckb" onclick="pr(2)">🏷 체크한 라벨</button><button onclick="pr(1)">🏷 전체 라벨</button><button onclick="fs()">⛶ 전체화면</button></div>
  <div class="top" style="margin-top:6px">나눠 만들기 <input id="sq" style="width:160px" placeholder="예: 80, 80, 90" onchange="sqc(this.value)">kg<span id="sb" class="top"></span></div>
  <div class="bar"><i id="pb"></i></div><div id="main" onclick="mc()"><span id="ph"></span><div id="cnt"></div><div id="nm"></div><div id="am"></div><div id="gm"></div><div id="cd"></div><div id="pl" class="sub"></div></div><div id="nx"></div>
  <div class="bt"><button id="pvb" tabindex="-1" onmousedown="event.preventDefault()" onclick="pv()">◀ 이전</button><button id="spb" tabindex="-1" onmousedown="event.preventDefault()" onclick="nx()">시작 ▶</button></div>
@@ -281,7 +291,7 @@ function op(id,i,p0){const p=p0||DB.p.find(x=>x.id==id);if(p.kind=="stock")retur
 const kg=x=>fk(x,R.p.sz);
 const gs=k=>{const g=k*1000;return g.toFixed(3).replace(/\.?0+$/,"")+" g"};
 function show(){const a=R.a,n=a.length,p=R.p,sz=p.sz||0;$("#ttl").textContent=pn(p.name);$("#sz").disabled=$("#tq").disabled=!!p.syn;if(document.activeElement!=$("#tq"))$("#tq").value=p.tot||"";if(document.activeElement!=$("#sz"))$("#sz").value=p.syn?"":sz||"";if(document.activeElement!=$("#bn"))$("#bn").value=R.b;$("#sdt").value=p.sdt||"";$("#edt").value=p.edt||"";$("#pl").innerHTML=p.syn?"":plan(p);if(document.activeElement!=$("#sq"))$("#sq").value=p.sq||"";$("#sb").innerHTML=p.syn?"":sp(p).map((v,k)=>`<button onclick="pick(${k})"${p.k===k?' style="border:2px solid var(--pri);font-weight:800"':""}>${k+1}회차 ${v} kg</button>`).join("");
- $("#spb").textContent=R.go?"다음 ▶":"시작 ▶";const c=(R.go||R.i>0)?R.i:null;$("#L").innerHTML=tbl(a,sz,c);
+ $("#spb").textContent=R.go?"다음 ▶":"시작 ▶";const c=(R.go||R.i>0)?R.i:null;$("#L").innerHTML=tbl(a,sz,c);addck();
  const set=(ph,cnt,nm,am,gm,cd,nx)=>{$("#ph").textContent=ph;$("#cnt").textContent=cnt;$("#nm").textContent=nm;$("#am").innerHTML=am;$("#gm").textContent=gm;$("#cd").textContent=cd;$("#nx").textContent=nx};
  $("#pb").style.width=(R.i/n*100)+"%";
  if(!R.go)set("준비","",!sz?"⚠ 위에 일 생산량(kg)을 입력하세요":R.i>0?`이어서 진행 (${a[R.i].ph}상 ${a[R.i].no}번)`:"스페이스바를 누르면 시작",sz&&!p.syn?"일 생산량 "+sz+" kg":"",sz&&!p.syn?info(p):"","","");
@@ -303,6 +313,21 @@ function pick(k){const p=R.p;if(R.i>0&&R.i<R.a.length&&!confirm("진행 중인 �
 function bc(v){const p=R.p;v=v.trim();if(p.syn){R.b=v;show();return}if(p.b&&v!=p.b){p.sdt=today();p.edt="";p.tot=0;p.sq="";p.k=null}p.b=R.b=v;save();show()}
 function dc(k,v){R.p[k]=v;save();show()}
 function tqc(v){v=parseFloat(v);R.p.tot=v>0?v:0;save();show()}
+const lw=k=>k>=1?+k.toFixed(3)+" kg":+(k*1000).toFixed(3)+" g";
+function nm2(n){const i=n.search(/\s*[(\[]/);return i>0?[n.slice(0,i),n.slice(i).trim()]:[n,""]}
+function fit(bd){let lo=2,hi=30;const ok=()=>bd.scrollHeight<=bd.clientHeight&&[...bd.children].every(r=>r.scrollWidth<=r.clientWidth);
+ for(let n=0;n<12;n++){const m=(lo+hi)/2;bd.style.fontSize=m+"mm";ok()?lo=m:hi=m}bd.style.fontSize=lo+"mm";if(!ok())bd.style.overflowWrap="anywhere"}
+function pr(all){if(!(R.p.sz>0)){alert("일 생산량을 먼저 입력하세요");return}
+ const a=all==2?R.a.filter((x,k)=>R.ck[k]):all?R.a:[R.a[Math.min(R.i,R.a.length-1)]];if(!a.length){alert("원료 목록에서 인쇄할 원료를 체크하세요");return}
+ $("#lp").innerHTML=(all==2?pages(a):a.map(x=>[x])).map(g=>`<div class="lb"><div class="a">${esc(pn(R.p.name))}</div><div class="h">${g[0].ph}상</div><div class="bd">`+g.map(x=>{const t=nm2(x.name);return `<div class="rw"><span>${esc(t[0])}</span>${t[1]?`<i>${esc(t[1])}</i>`:""}<b>${lw(kg(x))}</b></div>`}).join("")+"</div></div>").join("");
+ document.querySelectorAll("#lp .bd").forEach(fit);window.print()}
+function ckbox(on,fn){return `<input type="checkbox" class="ck"${on?" checked":""} onmousedown="event.preventDefault()" onclick="${fn};this.blur()">`}
+function ckn(){const c=R.a.filter((x,k)=>R.ck[k]),n=c.length;$("#ckb").textContent="🏷 체크한 라벨"+(n?" ("+n+"개 → "+pages(c).length+"장)":"")}
+function ck(k,v){R.ck[k]=v;ckn();const h=$("#cka");if(h)h.checked=R.a.every((x,i)=>R.ck[i])}
+function cka(v){R.a.forEach((x,k)=>R.ck[k]=v);show()}
+function addck(){R.ck=R.ck||{};const L=$("#L"),h=L.querySelector("th");if(h){h.innerHTML=ckbox(R.a.every((x,k)=>R.ck[k]),"cka(this.checked)")+"상";h.firstChild.id="cka"}
+ R.a.forEach((x,k)=>{const t=L.querySelector("#r"+k+" td");if(t)t.innerHTML=ckbox(R.ck[k],"ck("+k+",this.checked)")+x.ph});ckn()}
+function pages(a){const out=[];[...new Set(a.map(x=>x.ph))].forEach(ph=>{const g=a.filter(x=>x.ph==ph);for(let i=0;i<g.length;i+=4)out.push(g.slice(i,i+4))});return out}
 function szc(v){v=parseFloat(v);R.p.sz=v>0?v:0;R.p.k=null;save();show()}
 function rst(){if((!R.go&&R.i==0)||confirm("처음 원료로 돌아갈까요?")){R.i=0;R.go=false;R.lg=0;DB.run=null;save();show()}}
 function kd(e){if(document.activeElement.tagName=="INPUT")return;if(document.activeElement.tagName=="BUTTON")document.activeElement.blur();
