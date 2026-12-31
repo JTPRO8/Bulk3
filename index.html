@@ -111,7 +111,23 @@ body:has(.jds-s){--bg:var(--color-bg-layout);--card:var(--color-bg-container);--
 .jds-s .xt tr.pc td,.jds-s .xt .tot small{font-size:var(--fs-sm)}
 .jds-s .xt .rd{color:var(--color-error-text)}
 }
-</style></head><body><div id="app"></div><div id="lp"></div>
+/* 로그인 */
+#gate{display:none}
+body.locked #app,body.locked #lp{display:none!important}
+body.locked #gate{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100%;padding:var(--space-4,16px);background:var(--color-bg-layout,#f9fafb);color:var(--color-text,#1f2328);font-family:var(--font-base,sans-serif)}
+#gate form{width:100%;max-width:360px}
+@media print{body.locked #gate{display:none}}
+</style></head><body class="locked">
+<div id="gate" class="jt-scope">
+<div class="jt-auth-brand"><h1 class="jt-auth-app">제조 투입 도우미</h1></div>
+<form id="gf" class="jt-card jt-stack-4">
+<label><span class="jt-label">아이디</span><input id="gid" class="jt-input" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+<label><span class="jt-label">비밀번호</span><input id="gpw" class="jt-input" type="password" required autocomplete="current-password" autocapitalize="none"></label>
+<div id="gerr" class="jt-error" role="alert"></div>
+<button class="jt-btn jt-btn-lg">로그인</button>
+</form>
+<div class="jt-auth-foot"><span class="jt-logo"><img class="on-light" src="https://ds.janytree.app/brand/logo/logo.svg" alt="Janytree" onerror="this.remove()"><img class="on-dark" src="https://ds.janytree.app/brand/logo/logo-light.svg" alt="Janytree" onerror="this.remove()"></span></div>
+</div><div id="app"></div><div id="lp"></div>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -457,4 +473,15 @@ function du(id){const p=DB.p.find(x=>x.id==id),T=parseFloat(p.T)||0,S=parseFloat
  if(p.dl){let X=0,D=0,W=0;p.bt.forEach((b,k)=>{const x=parseFloat(b.x);if(isNaN(x)){set("b"+k+"d","-");set("b"+k+"t","-");return}const t=x/(p.sp/100),d=t-x;X+=x;D+=d;W+=t;set("b"+k+"d",r2(d));set("b"+k+"t",r2(t))});
   set("btt",`원액 합계 <b>${r2(X)}</b> kg · 희석액 합계 <b>${r2(D)}</b> kg · 합계 <b>${r2(W)}</b> kg · 남은 원액 <b>${r2(base-X)}</b> kg`)}}
 hm();
-</script></body></html>
+</script><script>
+(()=>{const b=document.body,$=i=>document.getElementById(i),KEY='pv2_auth';
+let ok=false;try{ok=sessionStorage.getItem(KEY)==='1'}catch(e){}
+if(ok){b.classList.remove('locked');return}
+$('gid').focus();
+$('gf').addEventListener('submit',e=>{e.preventDefault();
+if($('gid').value==='pro8'&&btoa(unescape(encodeURIComponent($('gpw').value)))===btoa('jany1920**')){
+try{sessionStorage.setItem(KEY,'1')}catch(e){}
+b.classList.remove('locked');$('gpw').value=''}
+else{$('gerr').textContent='아이디 또는 비밀번호가 맞지 않습니다. 영문은 소문자로 입력하세요.';$('gpw').value='';$('gpw').focus()}})})();
+</script>
+</body></html>
