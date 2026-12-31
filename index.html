@@ -2,7 +2,13 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>제조 투입 도우미</title>
+<link rel="stylesheet" href="https://ds.janytree.app/v5/jt-tokens.css">
+<link rel="stylesheet" href="https://ds.janytree.app/v5/jt-utilities.css">
+<script>/* JT 토큰의 다크 값을 OS 설정에 맞춤 */
+(()=>{const m=matchMedia('(prefers-color-scheme:dark)'),f=()=>m.matches?document.documentElement.setAttribute('data-theme','dark'):document.documentElement.removeAttribute('data-theme');f();m.addEventListener&&m.addEventListener('change',f)})();</script>
 <style>
+/* jt-tokens.css 의 전역 줄바꿈 규칙을 되돌려 다른 화면을 유지 */
+:lang(ko){word-break:inherit}body{overflow-wrap:normal}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7f9;--card:#fff;--tx:#1d2330;--mut:#667085;--bd:#dde1e8;--pri:#2563eb;--ok:#16794a;--bad:#b42318}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12151b;--card:#1b2029;--tx:#e8ebf1;--mut:#9aa4b5;--bd:#2d3441;--pri:#6b9bff;--ok:#6fdba4;--bad:#ff8f84}}
 html,body{height:100%;margin:0}*{box-sizing:border-box}
@@ -58,6 +64,53 @@ textarea.f{min-height:150px;font:13px ui-monospace,monospace;white-space:pre}
 .lb .rw i{font-style:normal;font-size:.72em;font-weight:700}.lb .rw b{font-size:1.5em;white-space:nowrap;line-height:1.05}
 @page{size:82mm 88mm;margin:0}
 @media print{html,body{height:auto;margin:0;padding:0;background:#fff}:root{padding:0}#app{display:none}#lp{position:static}}
+/* JDS: 제품 목록 화면만 */
+@media screen{
+body:has(.jds-list){background:var(--color-bg-layout);color:var(--color-text);font-family:var(--font-base)}
+.jds-list .card{background:var(--color-bg-container);border-color:var(--color-border)}
+.jds-list .sub{color:var(--color-text-secondary)}
+.jds-list .card .sub{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+.jt-scope{line-height:inherit}
+.jt-scope .btn{--jt-btn-min-w:0;background:var(--jt-btn-bg);color:var(--jt-btn-fg);border:1px solid var(--jt-btn-border);border-radius:var(--r-md);font-family:var(--font-base)}
+.jt-scope .jt-btn,.jt-scope .jt-btn-danger{padding:11px 15px}
+.jt-scope .jt-btn:hover,.jt-scope .jt-btn-danger:hover{background:var(--jt-btn-bg-hover);border-color:var(--jt-btn-bg-hover)}
+.jt-scope .jt-btn-ghost:hover{background:var(--jt-btn-bg-hover)}
+.jt-scope .jt-btn:active,.jt-scope .jt-btn-danger:active{background:var(--jt-btn-bg-active);border-color:var(--jt-btn-bg-active)}
+.jt-scope .jt-btn-ghost:active{background:var(--jt-btn-bg-active)}
+}
+.jds-list .jt-appbrand{min-height:0}
+@media screen{.jds-list .sub{font-size:var(--fs-sm)}}
+/* JDS: 안쪽 화면 (.jds-s) */
+#lp{font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+@media screen{
+body:has(.jds-s){--bg:var(--color-bg-layout);--card:var(--color-bg-container);--tx:var(--color-text);--mut:var(--color-text-secondary);--bd:var(--color-border);--ok:var(--color-success-text);--bad:var(--color-error-text);background:var(--color-bg-layout);color:var(--color-text);font-family:var(--font-base)}
+.jds-s button,.jds-s input{font-family:var(--font-base)}
+.jds-s .f,.jds-s .top input{background:var(--color-bg-container);border-color:var(--color-border-strong)}
+.jds-s .sub{font-size:var(--fs-sm)}
+.jds-s textarea.f{font:var(--fs-sm) var(--font-code)}
+.jds-s .t .n{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+}
+@media screen{
+#w .top button{background:var(--color-bg-container);border-color:var(--color-border)}
+#w .top button[style]{border-color:var(--color-accent)!important}
+#w #spb{background:var(--color-primary);color:var(--color-on-primary)}
+#w .bar i{background:var(--color-success)}
+#w .t tr.d td{color:var(--color-text)}
+#w #am{font-family:var(--font-num)}
+}
+@media screen{
+.jds-s button[style*="var(--pri)"]{border-color:var(--color-accent)!important}
+}
+@media screen{
+.jds-s .tw{font-size:var(--fs-base)}
+.jds-s .t tr.pc th{font-size:var(--fs-sm)}
+.jds-s .bigm,.jds-s #tt b{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+}
+@media screen{
+.jds-s .xt{font-size:var(--fs-base);font-family:var(--font-num);font-variant-numeric:tabular-nums}
+.jds-s .xt tr.pc td,.jds-s .xt .tot small{font-size:var(--fs-sm)}
+.jds-s .xt .rd{color:var(--color-error-text)}
+}
 </style></head><body><div id="app"></div><div id="lp"></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -263,29 +316,29 @@ const dn=s=>s;
 const pn=s=>s.replace(/\s*\([^()]*\)/g,"").trim();
 function tbl(a,sz,c){let h='<table class="t"><thead><tr><th>상</th><th>번</th><th>코드</th><th>원료명</th><th class="n">배합비%</th>'+(sz?'<th class="n">계측량(kg)</th>':'')+'</tr></thead><tbody>';
  a.forEach((x,k)=>{const cl="p"+x.ph+" "+(k>0&&a[k-1].ph!=x.ph?"ps ":"")+(c==null?"":k<c?"d":k==c?"c":"");
- h+=`<tr id="r${k}" class="${cl}"><td>${x.ph}</td><td>${x.no}</td><td>${esc(x.code)}</td><td>${esc(dn(x.name))}</td><td class="n">${x.pct==null?"-":x.pct}</td>${sz?`<td class="n">${fk(x,sz).toFixed(6)}</td>`:""}</tr>`});return h+"</tbody></table>"}
+ h+=`<tr id="r${k}" class="${cl}"><td>${x.ph}</td><td>${x.no}</td><td><span class="jt-id" translate="no">${esc(x.code)}</span></td><td>${esc(dn(x.name))}</td><td class="n">${x.pct==null?"-":x.pct}</td>${sz?`<td class="n">${fk(x,sz).toFixed(6)}</td>`:""}</tr>`});return h+"</tbody></table>"}
 let R=null,E=null;
-function hm(){R=null;document.onkeydown=null;let h='<div class="pg"><h1>🧴 제조 투입 도우미</h1>';
- if(DB.run){const p=DB.p.find(x=>x.id==DB.run.pid);if(p&&DB.run.i>0)h+=`<div class="card"><b>진행 중: ${esc(pn(p.name))}</b> <span class="sub">(${DB.run.i}번째 원료까지 완료)</span><div class="pr" style="margin-top:8px"><button class="btn" onclick="op('${p.id}',${DB.run.i})">이어서 진행</button><button class="btn g" onclick="DB.run=null;save();hm()">무시</button></div></div>`}
- h+='<button class="btn" onclick="ed()">＋ 새 제품 등록</button><p class="sub">생산할 제품을 선택하세요</p>';
- DB.p.forEach(p=>{h+=`<div class="card pr"><div class="t" onclick="op('${p.id}')"><b>${esc(pn(p.name))}</b><div class="sub">${p.kind=="dil"?"원액 희석 · 총제조량 "+p.T+" kg":p.kind=="stock"?"원액 + 펜틸렌글라이콜 · 용기 "+p.rows.length+"개":"원료 "+parse(p.text).length+"종 · 총 "+(p.tot||"-")+" kg · 일 "+(p.sz||"-")+" kg"} · 저장 ${p.d}</div></div>${p.kind?"":`<button class="btn g" onclick="ed('${p.id}')">수정</button>`}<button class="btn g" onclick="del('${p.id}')">삭제</button></div>`});
+function hm(){R=null;document.onkeydown=null;let h='<div class="jt-scope"><div class="pg jds-list"><h1 class="jt-appbrand"><span class="jt-logo"><img class="on-light" src="https://ds.janytree.app/brand/logo/logo-mark.svg" alt="Janytree"><img class="on-dark" src="https://ds.janytree.app/brand/logo/logo-mark-light.svg" alt="Janytree"></span><span class="jt-appbrand-name">제조 투입 도우미</span></h1>';
+ if(DB.run){const p=DB.p.find(x=>x.id==DB.run.pid);if(p&&DB.run.i>0)h+=`<div class="card"><b>진행 중: ${esc(pn(p.name))}</b> <span class="sub">(${DB.run.i}번째 원료까지 완료)</span><div class="pr" style="margin-top:8px"><button class="btn jt-btn" onclick="op('${p.id}',${DB.run.i})">이어서 진행</button><button class="btn g jt-btn-ghost" onclick="DB.run=null;save();hm()">무시</button></div></div>`}
+ h+='<button class="btn jt-btn" onclick="ed()">＋ 새 제품 등록</button><p class="sub">생산할 제품을 선택하세요</p>';
+ DB.p.forEach(p=>{h+=`<div class="card pr"><div class="t" onclick="op('${p.id}')"><b>${esc(pn(p.name))}</b><div class="sub">${p.kind=="dil"?"원액 희석 · 총제조량 "+p.T+" kg":p.kind=="stock"?"원액 + 펜틸렌글라이콜 · 용기 "+p.rows.length+"개":"원료 "+parse(p.text).length+"종 · 총 "+(p.tot||"-")+" kg · 일 "+(p.sz||"-")+" kg"} · 저장 ${p.d}</div></div>${p.kind?"":`<button class="btn g jt-btn-ghost" onclick="ed('${p.id}')">수정</button>`}<button class="btn g jt-btn-danger" onclick="del('${p.id}')">삭제</button></div>`});
  h+=(DB.log&&DB.log.length?'<p class="sub">최근 생산 기록</p><div class="card">'+DB.log.slice(0,10).map(l=>`<div class="sub" style="padding:3px 0">${esc(l.d)} · <b>${esc(pn(l.n))}</b> · 차수 ${esc(l.b||"-")} · ${l.k!=null?l.k+1+"회차 ":""}일 ${l.sz} kg${l.tot?" / 총 "+l.tot+" kg":""}${l.sdt?" · 기간 "+esc(l.sdt)+" ~ "+esc(l.edt||"미정"):""}</div>`).join("")+'</div>':"");
- h+='<div class="pr"><button class="btn g" onclick="bk()">백업 복사</button><button class="btn g" onclick="rs()">백업 복원</button></div><p class="sub">저장한 배합은 이 기기·브라우저에만 보관됩니다. 브라우저 데이터를 지우면 사라지니 가끔 백업해 두세요. 배합이 개정되면 ERP와 대조해서 수정하세요.</p></div>';$("#app").innerHTML=h}
+ h+='<div class="pr"><button class="btn g jt-btn-ghost" onclick="bk()">백업 복사</button><button class="btn g jt-btn-ghost" onclick="rs()">백업 복원</button></div><p class="sub">저장한 배합은 이 기기·브라우저에만 보관됩니다. 브라우저 데이터를 지우면 사라지니 가끔 백업해 두세요. 배합이 개정되면 ERP와 대조해서 수정하세요.</p></div></div>';$("#app").innerHTML=h}
 function del(id){if(confirm("이 제품을 삭제할까요?")){DB.p=DB.p.filter(x=>x.id!=id);(DB.hid=DB.hid||[]).push(id);save();hm()}}
 function bk(){const t=JSON.stringify(DB.p);try{navigator.clipboard.writeText(t).then(()=>alert("복사했습니다. 메모장 등에 붙여넣어 보관하세요."),()=>prompt("아래 내용을 복사하세요",t))}catch(e){prompt("아래 내용을 복사하세요",t)}}
 function rs(){const t=prompt("백업 내용을 붙여넣으세요");if(!t)return;try{JSON.parse(t).forEach(p=>{if(p&&p.id&&p.name&&p.text){const i=DB.p.findIndex(x=>x.id==p.id);i<0?DB.p.push(p):DB.p[i]=p}});save();hm()}catch(e){alert("백업 내용이 올바르지 않습니다")}}
 function ed(id){const p=id?DB.p.find(x=>x.id==id):null;E={id,name:p?p.name:"",text:p?p.text:"",sh:p?p.sh||"":""};
- $("#app").innerHTML=`<div class="pg"><h1>${p?"제품 수정":"새 제품 등록"}</h1><div class="card"><label class="sub">제품명</label><input class="f" value="${esc(E.name)}" oninput="E.name=this.value">
+ $("#app").innerHTML=`<div class="pg jt-scope jds-s"><h1>${p?"제품 수정":"새 제품 등록"}</h1><div class="card"><label class="sub">제품명</label><input class="f" value="${esc(E.name)}" oninput="E.name=this.value">
  <label class="sub">ERP 배합표를 드래그해서 복사한 뒤 아래에 붙여넣으세요 (열 순서: 상구분, 번호, 원료코드, 원료명, 배합비% — 원료코드 열이 없어도 됩니다)</label><textarea class="f" oninput="E.text=this.value;pvw()">${esc(E.text)}</textarea><div id="ev"></div>
- <div class="pr"><button class="btn" onclick="sd()">저장</button><button class="btn g" onclick="hm()">취소</button></div></div></div>`;pvw()}
+ <div class="pr"><button class="btn jt-btn" onclick="sd()">저장</button><button class="btn g jt-btn-ghost" onclick="hm()">취소</button></div></div></div>`;pvw()}
 function pvw(){const a=parse(E.text),s=a.reduce((x,y)=>x+y.pct,0),ok=Math.abs(s-100)<0.001;
  $("#ev").innerHTML=a.length?`<p class="${ok?"ok":"bad"}">인식 ${a.length}줄 · 배합비 합계 ${+s.toFixed(5)}% ${ok?"✓":"— 100%가 아닙니다. 빠진 줄이 없는지 ERP와 확인하세요"}</p>`+tbl(a):'<p class="bad">인식된 줄이 없습니다. 열 순서와 붙여넣기 내용을 확인하세요.</p>'}
 function sd(){const a=parse(E.text);if(!E.name.trim()||!a.length){alert("제품명과 배합표를 확인하세요");return}const d=new Date().toISOString().slice(0,10);
  if(E.id){const p=DB.p.find(x=>x.id==E.id);p.name=E.name.trim();p.text=E.text;p.sh=E.sh.trim();p.d=d}else DB.p.push({id:""+Date.now(),name:E.name.trim(),text:E.text,sh:E.sh.trim(),sz:0,d});save();hm()}
 function op(id,i,p0){const p=p0||DB.p.find(x=>x.id==id);if(p.kind=="stock")return sk(p);if(p.kind=="dil")return dk(p);const r0=(i&&DB.run&&DB.run.pid==id)?DB.run:{};if(!p.syn){p.sdt=p.sdt||r0.d||today();p.b=r0.b||p.b||""}R={p,a:p.a||cl(p),i:i||0,go:false,b:p.b||""};DB.run=null;
- $("#app").innerHTML=`<div id="w"><div id="L"></div><div id="R"><div class="top"><button onclick="hm()">← 제품 목록</button><b id="ttl"></b>차수 <input id="bn" placeholder="차수" onchange="bc(this.value)"> 시작일 <input id="sdt" type="date" onchange="dc('sdt',this.value)"> 종료일 <input id="edt" type="date" onchange="dc('edt',this.value)"> 총 생산량 <input id="tq" type="number" inputmode="decimal" onchange="tqc(this.value)">kg 일 생산량 <input id="sz" type="number" inputmode="decimal" onchange="szc(this.value)">kg<button onclick="rst()">처음부터</button><button onclick="pr(0)">🏷 이 원료 라벨</button><button id="ckb" onclick="pr(2)">🏷 체크한 라벨</button><button onclick="pr(1)">🏷 전체 라벨</button><button onclick="fs()">⛶ 전체화면</button></div>
+ $("#app").innerHTML=`<div id="w" class="jt-scope jds-s"><div id="L"></div><div id="R"><div class="top"><button onclick="hm()">← 제품 목록</button><b id="ttl"></b>차수 <input id="bn" placeholder="차수" onchange="bc(this.value)"> 시작일 <input id="sdt" type="date" onchange="dc('sdt',this.value)"> 종료일 <input id="edt" type="date" onchange="dc('edt',this.value)"> 총 생산량 <input id="tq" type="number" inputmode="decimal" onchange="tqc(this.value)">kg 일 생산량 <input id="sz" type="number" inputmode="decimal" onchange="szc(this.value)">kg<button onclick="rst()">처음부터</button><button onclick="pr(0)">🏷 이 원료 라벨</button><button id="ckb" onclick="pr(2)">🏷 체크한 라벨</button><button onclick="pr(1)">🏷 전체 라벨</button><button onclick="fs()">⛶ 전체화면</button></div>
  <div class="top" style="margin-top:6px">나눠 만들기 <input id="sq" style="width:160px" placeholder="예: 80, 80, 90" onchange="sqc(this.value)">kg<span id="sb" class="top"></span></div>
- <div class="bar"><i id="pb"></i></div><div id="main" onclick="mc()"><span id="ph"></span><div id="cnt"></div><div id="nm"></div><div id="am"></div><div id="gm"></div><div id="cd"></div><div id="pl" class="sub"></div></div><div id="nx"></div>
+ <div class="bar"><i id="pb"></i></div><div id="main" onclick="mc()"><span id="ph"></span><div id="cnt"></div><div id="nm"></div><div id="am"></div><div id="gm"></div><div id="cd" class="jt-id" translate="no"></div><div id="pl" class="sub"></div></div><div id="nx"></div>
  <div class="bt"><button id="pvb" tabindex="-1" onmousedown="event.preventDefault()" onclick="pv()">◀ 이전</button><button id="spb" tabindex="-1" onmousedown="event.preventDefault()" onclick="nx()">시작 ▶</button></div>
  <div class="hint">위쪽 목록의 빈 곳을 한 번 눌러 활성화한 뒤 스페이스바·Enter·→ 다음 / ← 이전</div></div></div>`;document.onkeydown=kd;show()}
 const kg=x=>fk(x,R.p.sz);
@@ -344,28 +397,28 @@ function comb(){const ph=(P.ph||"").trim().toUpperCase(),M=[],sel=DB.p.filter(p=
  const rows=M.map((m,i)=>({ph,no:i+1,code:m.code,name:m.name,pct:null,kg:m.k+(m.ex||0),note:m.pt.join(" + ")+(m.ex?" + 여유 "+f5(m.ex):"")}));
  sel.forEach((p,j)=>{const k=parse(p.text).filter(x=>x.ph==ph).reduce((t,x)=>t+P.sel[p.id]*x.pct/100,0);if(k>0)rows.push({ph,no:M.length+j+1,code:"",name:"나눠 담기 → "+pn(p.name)+" 용",pct:null,kg:k,note:"이 제품 "+ph+"상에 투입"})});return rows}
 function pp(){const ph=(P.ph||"").trim().toUpperCase(),L=DB.p.filter(p=>parse(p.text).some(x=>x.ph==ph));
- let h=`<div class="pg"><h1>⚗ 공통 준비 (묶음 칭량)</h1><div class="card"><div class="sub">같은 날 만드는 여러 제품의 같은 상을 한 번에 칭량해 둘 때 사용합니다. 제품과 양은 그날그날 입력하세요.</div><label class="sub">묶을 상 (예: C)</label><input class="f" style="width:90px" value="${esc(P.ph)}" onchange="P.ph=this.value;P.sel={};pp()"><label class="sub">오늘 만드는 제품의 생산량(kg) — 안 만드는 제품은 비워 두세요</label>`;
+ let h=`<div class="pg jt-scope jds-s"><h1>⚗ 공통 준비 (묶음 칭량)</h1><div class="card"><div class="sub">같은 날 만드는 여러 제품의 같은 상을 한 번에 칭량해 둘 때 사용합니다. 제품과 양은 그날그날 입력하세요.</div><label class="sub">묶을 상 (예: C)</label><input class="f" style="width:90px" value="${esc(P.ph)}" onchange="P.ph=this.value;P.sel={};pp()"><label class="sub">오늘 만드는 제품의 생산량(kg) — 안 만드는 제품은 비워 두세요</label>`;
  L.forEach(p=>{h+=`<div class="pr" style="margin-bottom:6px"><span style="flex:1;min-width:140px">${esc(pn(p.name))}</span><input class="f" style="width:110px;margin:0" type="number" inputmode="decimal" placeholder="kg" value="${P.sel[p.id]||""}" onchange="P.sel['${p.id}']=parseFloat(this.value)||0;pp()"></div>`});
  if(!L.length)h+='<p class="bad">해당 상이 있는 제품이 없습니다.</p>';
  h+=`<label class="sub">여유분 (kg) — 휘발·용기 잔량 대비. 가장 많이 쓰는 원료에 더합니다</label><input class="f" style="width:110px" type="number" inputmode="decimal" value="${esc(P.ex)}" onchange="P.ex=this.value;pp()">`;
  const rows=comb();
- if(rows.length)h+=tbl(rows,1)+`<p class="sub">${rows.map(r=>esc(r.name)+": "+esc(r.note)).join("<br>")}</p><button class="btn" onclick="ps()">공통 준비 시작</button> `;
- $("#app").innerHTML=h+'<button class="btn g" onclick="hm()">← 목록</button></div></div>'}
+ if(rows.length)h+=tbl(rows,1)+`<p class="sub">${rows.map(r=>esc(r.name)+": "+esc(r.note)).join("<br>")}</p><button class="btn jt-btn" onclick="ps()">공통 준비 시작</button> `;
+ $("#app").innerHTML=h+'<button class="btn g jt-btn-ghost" onclick="hm()">← 목록</button></div></div>'}
 function ps(){const rows=comb();if(!rows.length)return;op("syn",0,{id:"syn",syn:1,sz:1,name:(P.ph||"").trim().toUpperCase()+"상 공통 준비",a:rows})}
 [{id:"t1",name:"피셀",ed:"2026.11.3",ad:"2026-10-27",rows:[1.35,1.35]},{id:"t2",name:"올인덤",ed:"2026.10.7",ad:"2026-10-02",rows:[1.35,1.6]},{id:"t3",name:"하이얀",ed:"2026.10.6",ad:"2026-10-02",rows:[1.35,1.35]}].forEach(s=>{if(!DB.p.some(x=>x.id==s.id)&&!(DB.hid||[]).includes(s.id))DB.p.push({id:s.id,name:s.name,kind:"stock",text:"",ed:s.ed,ad:s.ad,pg:1,rows:s.rows.map(c=>({cw:c,w:""})),sz:0,d:"2026-11-25"})});if(!DB.m2){const N={t1:"피셀",t2:"올인덤",t3:"하이얀"};DB.p.forEach(p=>{if(N[p.id])p.name=N[p.id]});DB.m2=1}if(!DB.m3){DB.p.forEach(p=>{if(p.id=="k6")p.text=p.text.replace("JanyTree SGF Complex No.1","JanyTree 5GF Complex No.1");if(p.id=="k8")p.text=p.text.replace("LactoPoL DX193 (W)_20kg","LactoPoL DX193 (W) (락토바실러스발효물)_20kg")});DB.m3=1}if(!DB.m4){DB.p.forEach(p=>{if(p.id=="d7")p.name="보나필 리쥬";if(p.id=="d8")p.name="레몬보틀앰플솔루션"});DB.m4=1}save();
 function sk(p){R=null;document.onkeydown=null;const id=p.id;
- $("#app").innerHTML=`<div class="pg"><div class="pr"><button class="btn g" onclick="hm()">← 제품 목록</button></div><h1 id="skt">${esc(p.name)}</h1><div class="card"><div class="pr"><div><label class="sub">차수</label><input class="f" style="width:90px" value="${esc(sn(p))}" onchange="pc('${id}',this.value)"></div><div style="flex:1"><label class="sub">저장된 차수</label><div class="pr">${hc(p)}</div></div><div><label class="sub">ERP 제조일</label><input class="f" style="width:150px" value="${esc(p.ed||"")}" oninput="pk('${id}','ed',this.value)"></div><div><label class="sub">실제 제조일</label><input class="f" type="date" style="width:170px" value="${esc(p.ad||"")}" oninput="pk('${id}','ad',this.value)"></div><div><label class="sub">펜틸렌글라이콜 비율 (%, 원액 기준)</label><input class="f" type="number" step="any" style="width:110px" value="${p.pg}" oninput="pk('${id}','pg',parseFloat(this.value)||0);su('${id}')"></div></div></div><div id="skb"></div></div>`;sw(id)}
+ $("#app").innerHTML=`<div class="pg jt-scope jds-s"><div class="pr"><button class="btn g jt-btn-ghost" onclick="hm()">← 제품 목록</button></div><h1 id="skt">${esc(p.name)}</h1><div class="card"><div class="pr"><div><label class="sub">차수</label><input class="f" style="width:90px" value="${esc(sn(p))}" onchange="pc('${id}',this.value)"></div><div style="flex:1"><label class="sub">저장된 차수</label><div class="pr">${hc(p)}</div></div><div><label class="sub">ERP 제조일</label><input class="f" style="width:150px" value="${esc(p.ed||"")}" oninput="pk('${id}','ed',this.value)"></div><div><label class="sub">실제 제조일</label><input class="f" type="date" style="width:170px" value="${esc(p.ad||"")}" oninput="pk('${id}','ad',this.value)"></div><div><label class="sub">펜틸렌글라이콜 비율 (%, 원액 기준)</label><input class="f" type="number" step="any" style="width:110px" value="${p.pg}" oninput="pk('${id}','pg',parseFloat(this.value)||0);su('${id}')"></div></div></div><div id="skb"></div></div>`;sw(id)}
 const sn=p=>(p.name.match(/_([^_]*)차$/)||[,""])[1];
 function pc(id,v){const p=DB.p.find(x=>x.id==id),b=p.name.replace(/_[^_]*차$/,"");v=v.replace(/[<>"'`&\\]/g,"").trim();hs(p);p.name=v?b+"_"+v+"차":b;ld(p,v||"-");save();p.kind=="dil"?dk(p):sk(p)}
 function HF(p){return p.kind=="dil"?["T","s","bt","rq","ip","wd","ed","ad"]:["rows","ed","ad","pg"]}
 function hs(p){const k=(p.name.match(/_([^_]*)차$/)||[,""])[1]||"-",o={};HF(p).forEach(f=>o[f]=p[f]);(p.hist=p.hist||{})[k]=JSON.parse(JSON.stringify(o))}
 function ld(p,k){const h=p.hist&&p.hist[k];if(h){HF(p).forEach(f=>{if(h[f]!==undefined)p[f]=JSON.parse(JSON.stringify(h[f]))});return}
  if(p.kind=="dil"){p.s="";p.bt=(p.bt||[]).map(()=>({x:"",m:""}));["rq","ip","wd","ed","ad"].forEach(f=>p[f]="")}else{p.rows=p.rows.map(r=>({cw:r.cw,w:""}));p.ed="";p.ad=""}}
-function hc(p){const cur=(p.name.match(/_([^_]*)차$/)||[,""])[1]||"-",id=p.id;return Object.keys(p.hist||{}).map(k=>`<button class="btn g" style="padding:6px 12px${k==cur?";border:2px solid var(--pri);font-weight:800":""}" onclick="pc('${id}','${k=="-"?"":k}')">${k=="-"?"차수 없음":esc(k)+"차"}</button>`).join("")}
+function hc(p){const cur=(p.name.match(/_([^_]*)차$/)||[,""])[1]||"-",id=p.id;return Object.keys(p.hist||{}).map(k=>`<button class="btn g jt-btn-ghost" style="padding:6px 12px${k==cur?";border:2px solid var(--pri);font-weight:800":""}" onclick="pc('${id}','${k=="-"?"":k}')">${k=="-"?"차수 없음":esc(k)+"차"}</button>`).join("")}
 function pk(id,k,v){DB.p.find(x=>x.id==id)[k]=v;save()}
 function sw(id){const p=DB.p.find(x=>x.id==id);let h='<div class="card"><div style="overflow-x:auto"><table class="t"><thead><tr class="pc"><th></th><th></th><th></th><th class="n" id="pp1"></th><th class="n" id="pp2"></th><th></th><th></th></tr><tr><th>No</th><th>입고량(kg)<br>뚜껑 제외·용기 포함</th><th>용기무게</th><th class="n">원액</th><th class="n">펜틸렌글라이콜</th><th class="n">총제조량</th><th class="n tw">계량무게<br>(용기 포함)</th></tr></thead><tbody>';
  p.rows.forEach((r,k)=>{h+=`<tr><td>${k+1}</td><td><input class="f yl" type="number" inputmode="decimal" step="any" value="${r.w}" oninput="ri('${id}',${k},'w',this.value)"></td><td><input class="f" type="number" inputmode="decimal" step="any" value="${r.cw}" oninput="ri('${id}',${k},'cw',this.value)"></td><td class="n" id="a${k}"></td><td class="n" id="g${k}"></td><td class="n" id="t${k}"></td><td class="n bg" id="m${k}"></td></tr>`});
- h+=`</tbody></table></div><div id="ms" style="margin-top:12px"></div><div id="tt" style="margin-top:10px"></div></div><div class="pr"><button class="btn g" onclick="ra('${id}')">＋ 용기 추가</button><button class="btn g" onclick="rd('${id}')">－ 마지막 줄 삭제</button><button class="btn g" onclick="rc('${id}')">입력 지우기</button></div><p class="sub">노란색 칸에 저울로 재신 입고량(용기 포함, 뚜껑 제외)을 입력하세요. 원액 = 입고량 − 용기무게, 펜틸렌글라이콜 = 원액 × 비율, 총제조량 = 원액 + 펜틸렌글라이콜, 계량무게 = 입고량 + 펜틸렌글라이콜(용기를 올린 채 펜틸렌글라이콜까지 넣었을 때의 목표 눈금)입니다.</p>`;
+ h+=`</tbody></table></div><div id="ms" style="margin-top:12px"></div><div id="tt" style="margin-top:10px"></div></div><div class="pr"><button class="btn g jt-btn-ghost" onclick="ra('${id}')">＋ 용기 추가</button><button class="btn g jt-btn-danger" onclick="rd('${id}')">－ 마지막 줄 삭제</button><button class="btn g jt-btn-ghost" onclick="rc('${id}')">입력 지우기</button></div><p class="sub">노란색 칸에 저울로 재신 입고량(용기 포함, 뚜껑 제외)을 입력하세요. 원액 = 입고량 − 용기무게, 펜틸렌글라이콜 = 원액 × 비율, 총제조량 = 원액 + 펜틸렌글라이콜, 계량무게 = 입고량 + 펜틸렌글라이콜(용기를 올린 채 펜틸렌글라이콜까지 넣었을 때의 목표 눈금)입니다.</p>`;
  $("#skb").innerHTML=h;su(id)}
 function su(id){const p=DB.p.find(x=>x.id==id),pg=(parseFloat(p.pg)||0)/100;let A=0,G=0,T=0,bad=0;const MS=[];
  p.rows.forEach((r,k)=>{const set=(s,v)=>{const e=$("#"+s+k);if(e)e.textContent=v};
@@ -381,17 +434,17 @@ function rc(id){DB.p.find(x=>x.id==id).rows.forEach(r=>r.w="");save();sw(id)}
 const fx=v=>{let s=(Math.round(Math.abs(v)*1e4+1e-6)/1e4).toFixed(4).replace(/0+$/,"");const d=s.split(".")[1]||"";if(d.length<2)s+="0".repeat(2-d.length);return (v<0?"-":"")+s};
 const DS=[["d1","더레드",55,10,[["소금",0.81],["펜틸렌글라이콜",3],["사이아노코발라민",0.06]]],["d2","밥식스",30,10,[["소금",0.81],["펜틸렌글라이콜",3]]],["d3","바비네오",30,10,[["소금",0.81],["펜틸렌글라이콜",3]]],["d4","바비네오 디디컷",33,10,[["소금",0.81],["펜틸렌글라이콜",3]]],["d5","레몬스킨부스터 디디밤",15,10,[["소금",0.81],["HA",0.3],["펜틸렌글라이콜",3]]],["d6","레몬스킨부스터",26,10,[["소금",0.81],["HA",0.3],["펜틸렌글라이콜",3]]],["d7","보나필 리쥬",22,10,[["소금",0.81],["HA",0.3],["펜틸렌글라이콜",3]]],["d8","레몬보틀앰플솔루션",265,18,[["소금",0.81],["펜틸렌글라이콜",3]],1]];
 DS.forEach(s=>{if(!DB.p.some(x=>x.id==s[0])&&!(DB.hid||[]).includes(s[0]))DB.p.push({id:s[0],name:s[1],kind:"dil",text:"",T:s[2],sp:s[3],it:s[4],dl:s[5]?1:0,l0:s[5]?"원료":"입고원액",s:"",bt:s[5]?[0,1,2,3,4,5].map(()=>({x:"",m:""})):[],rq:"",ip:"",ed:"",ad:"",sz:0,d:"2026-11-25"})});save();
-function dk(p){R=null;document.onkeydown=null;const id=p.id,I=(l,k,c)=>`<div class="pr" style="justify-content:space-between;gap:6px;flex-wrap:nowrap"><span class="${c?"":"sub"}" style="${c?"font-size:17px;font-weight:800":""}">${l} :</span><input class="f ${c||""}" style="width:150px;margin:2px 0" value="${esc(p[k]||"")}" oninput="pk('${id}','${k}',this.value)"></div>`;
- $("#app").innerHTML=`<div class="pg" style="max-width:1100px"><div class="pr"><button class="btn g" onclick="hm()">← 제품 목록</button></div><div class="xl"><div class="pr"><h1 id="skt" style="margin:0">${esc(p.name)}</h1><span class="sub">차수</span><input class="f" style="width:80px;margin:0" value="${esc(sn(p))}" onchange="pc('${id}',this.value)"><span class="sub">저장된 차수</span>${hc(p)}</div><div class="xh"><div style="min-width:280px">${I("요청일자","rq")}${I("입고예정일","ip")}</div><div style="min-width:300px">${I("원액제조일","wd","em")}${I("ERP제조일","ed")}${I("실제제조일","ad")}</div></div><div style="overflow-x:auto" id="dkb"></div><div id="dgw" class="bad" style="margin-top:6px"></div></div><div id="dkc"></div></div>`;dw(id)}
+function dk(p){R=null;document.onkeydown=null;const id=p.id,I=(l,k,c)=>`<div class="pr" style="justify-content:space-between;gap:6px;flex-wrap:nowrap"><span class="${c?"":"sub"}" style="${c?"font-size:var(--fs-lg);font-weight:800":""}">${l} :</span><input class="f ${c||""}" style="width:150px;margin:2px 0" value="${esc(p[k]||"")}" oninput="pk('${id}','${k}',this.value)"></div>`;
+ $("#app").innerHTML=`<div class="pg jt-scope jds-s" style="max-width:1100px"><div class="pr"><button class="btn g jt-btn-ghost" onclick="hm()">← 제품 목록</button></div><div class="xl"><div class="pr"><h1 id="skt" style="margin:0">${esc(p.name)}</h1><span class="sub">차수</span><input class="f" style="width:80px;margin:0" value="${esc(sn(p))}" onchange="pc('${id}',this.value)"><span class="sub">저장된 차수</span>${hc(p)}</div><div class="xh"><div style="min-width:280px">${I("요청일자","rq")}${I("입고예정일","ip")}</div><div style="min-width:300px">${I("원액제조일","wd","em")}${I("ERP제조일","ed")}${I("실제제조일","ad")}</div></div><div style="overflow-x:auto" id="dkb"></div><div id="dgw" class="bad" style="margin-top:6px"></div></div><div id="dkc"></div></div>`;dw(id)}
 function pT(id,v){DB.p.find(x=>x.id==id).T=parseFloat(v)||0;save();du(id)}
 function pS(id,v){DB.p.find(x=>x.id==id).s=v;save();du(id)}
 function pB(id,k,f,v){DB.p.find(x=>x.id==id).bt[k][f]=v;save();du(id)}
 function dw(id){const p=DB.p.find(x=>x.id==id),g='<td class="gp"></td>',F=p.dl?r3:r2;
  $("#dkb").innerHTML=`<table class="xt"><tr class="pc"><td>100.00%</td><td>${F(p.dl?10:p.sp)}%</td>${g}<td id="e0p"></td>${p.it.map(x=>`<td>${F(x[1])}%</td>`).join("")}<td id="ewp"></td>${p.dl?'<td id="ehp"></td>':""}</tr>
- <tr class="hd"><td>총제조량</td><td style="color:#d92d20">${esc(pn(p.name))} 원액</td>${g}<td class="bl">${p.l0}</td>${p.it.map(x=>`<td class="bl">${esc(x[0])}</td>`).join("")}<td class="bl">멸균정제수</td>${p.dl?'<td class="bl">멸균정제수<br>(희석액)</td>':""}</tr>
+ <tr class="hd"><td>총제조량</td><td style="color:var(--color-error-text)">${esc(pn(p.name))} 원액</td>${g}<td class="bl">${p.l0}</td>${p.it.map(x=>`<td class="bl">${esc(x[0])}</td>`).join("")}<td class="bl">멸균정제수</td>${p.dl?'<td class="bl">멸균정제수<br>(희석액)</td>':""}</tr>
  <tr><td><input class="f yl2" type="number" step="any" inputmode="decimal" value="${p.T}" oninput="pT('${id}',this.value)"> kg</td><td class="rd" id="etg"></td>${g}<td><input class="f yl2" type="number" step="any" inputmode="decimal" value="${p.s}" oninput="pS('${id}',this.value)"> kg</td>${p.it.map((x,k)=>`<td id="d${k+1}a"></td>`).join("")}<td id="dwa"></td>${p.dl?'<td id="dha"></td>':""}</tr>
- <tr><td style="border:0"></td><td style="border:0"></td>${g}<td class="yl2" style="font-size:13px">*직접입력할 것</td>${p.it.map((x,k)=>`<td id="d${k+1}c"></td>`).join("")}<td class="tot" id="dwc"></td>${p.dl?'<td style="border:0"></td>':""}</tr></table>`;
- if(p.dl){let b=`<div class="xl"><div class="sub">분할 희석 — 원액 ${p.sp}% : 멸균정제수(희석액) ${100-p.sp}%</div><div style="overflow-x:auto"><table class="xt"><tr class="hd"><td>No.</td><td class="bl">멸균정제수<br>(희석액)</td><td style="color:#d92d20">원액</td><td>합계</td><td>메모</td></tr>`;
+ <tr><td style="border:0"></td><td style="border:0"></td>${g}<td class="yl2" style="font-size:var(--fs-sm)">*직접입력할 것</td>${p.it.map((x,k)=>`<td id="d${k+1}c"></td>`).join("")}<td class="tot" id="dwc"></td>${p.dl?'<td style="border:0"></td>':""}</tr></table>`;
+ if(p.dl){let b=`<div class="xl"><div class="sub">분할 희석 — 원액 ${p.sp}% : 멸균정제수(희석액) ${100-p.sp}%</div><div style="overflow-x:auto"><table class="xt"><tr class="hd"><td>No.</td><td class="bl">멸균정제수<br>(희석액)</td><td style="color:var(--color-error-text)">원액</td><td>합계</td><td>메모</td></tr>`;
   p.bt.forEach((q,k)=>{b+=`<tr><td>${k+1}차 <span class="sub">${p.sp}%</span></td><td id="b${k}d"></td><td><input class="f yl2" type="number" step="any" inputmode="decimal" value="${q.x}" oninput="pB('${id}',${k},'x',this.value)"></td><td id="b${k}t"></td><td><input class="f" style="width:110px" value="${esc(q.m)}" oninput="pB('${id}',${k},'m',this.value)"></td></tr>`});
   $("#dkc").innerHTML=b+'</table></div><div id="btt" style="margin-top:10px"></div></div>'}
  du(id)}
